@@ -24,8 +24,8 @@ public interface HudAccessor {
     }
 
     @Accessor
-    RandomSource getRandom();
+    RandomSource getHealthExtractionRandom();
 
     @Invoker("extractSlot")
-    void armorhud$extractSlot(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed);
+    void armorhud$extractSlot(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed);
 }

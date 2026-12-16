@@ -1,6 +1,5 @@
 package ru.berdinskiybear.armorhud.fabric.mixin;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.util.profiling.Profiler;
@@ -15,14 +14,14 @@ import static ru.berdinskiybear.armorhud.ArmorHudMod.MOD_ID;
 @Mixin(Hud.class)
 public class MixinHud {
     @Inject(method = "extractItemHotbar", at = @At("TAIL"))
-    public void renderArmorHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void renderArmorHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Profiler.get().push(MOD_ID);
-        ArmorHudRenderer.drawArmorHud(graphics, deltaTracker);
+        ArmorHudRenderer.drawArmorHud(graphics);
         Profiler.get().pop();
     }
 
     @Inject(method = "extractHotbarAndDecorations", at = @At("TAIL"))
-    public void renderHands(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void renderHands(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         ArmorHudRenderer.renderMainAndOffhand(graphics);
     }
 }

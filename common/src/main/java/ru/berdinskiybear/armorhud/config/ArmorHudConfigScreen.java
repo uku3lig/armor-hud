@@ -1,7 +1,8 @@
 package ru.berdinskiybear.armorhud.config;
 
-import net.minecraft.client.gui.components.tabs.Tab;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import net.uku3lig.ukulib.config.option.CyclingOption;
 import net.uku3lig.ukulib.config.option.SliderOption;
 import net.uku3lig.ukulib.config.option.TypedInputOption;
@@ -18,8 +19,10 @@ public class ArmorHudConfigScreen extends TabbedConfigScreen<ArmorHudConfig> {
     }
 
     @Override
-    protected Tab[] getTabs(ArmorHudConfig config) {
-        return new Tab[] {new StyleTab(), new PositionTab(), new WarningTab()};
+    protected void addTabs(MenuTabBar.Builder builder, ArmorHudConfig config) {
+        builder.addTab(Component.translatable("armorhud.config.style"), new StyleTab());
+        builder.addTab(Component.translatable("armorhud.config.position"), new PositionTab());
+        builder.addTab(Component.translatable("armorhud.config.warning"), new WarningTab());
     }
 
     private static Optional<Integer> getInt(String s) {
@@ -32,12 +35,12 @@ public class ArmorHudConfigScreen extends TabbedConfigScreen<ArmorHudConfig> {
 
     public static class StyleTab extends ButtonTab<ArmorHudConfig> {
         protected StyleTab() {
-            super("armorhud.config.style", ArmorHudMod.getManager());
+            super(ArmorHudMod.getManager());
         }
 
         @Override
         protected WidgetCreator[] getWidgets(ArmorHudConfig config) {
-            return new WidgetCreator[] {
+            return new WidgetCreator[]{
                     CyclingOption.ofBoolean("armorhud.option.enabled", config.isEnabled(), config::setEnabled),
                     CyclingOption.ofTranslatableEnum("armorhud.option.style", ArmorHudConfig.Style.class, config.getStyle(), config::setStyle),
                     CyclingOption.ofTranslatableEnum("armorhud.option.widgetShown", ArmorHudConfig.WidgetShown.class, config.getWidgetShown(), config::setWidgetShown),
@@ -53,12 +56,12 @@ public class ArmorHudConfigScreen extends TabbedConfigScreen<ArmorHudConfig> {
 
     public static class PositionTab extends ButtonTab<ArmorHudConfig> {
         protected PositionTab() {
-            super("armorhud.config.position", ArmorHudMod.getManager());
+            super(ArmorHudMod.getManager());
         }
 
         @Override
         protected WidgetCreator[] getWidgets(ArmorHudConfig config) {
-            return new WidgetCreator[] {
+            return new WidgetCreator[]{
                     CyclingOption.ofTranslatableEnum("armorhud.option.anchor", ArmorHudConfig.Anchor.class, config.getAnchor(), config::setAnchor),
                     CyclingOption.ofTranslatableEnum("armorhud.option.side", ArmorHudConfig.Side.class, config.getSide(), config::setSide),
                     CyclingOption.ofTranslatableEnum("armorhud.option.orientation", ArmorHudConfig.Orientation.class, config.getOrientation(), config::setOrientation),
@@ -73,12 +76,12 @@ public class ArmorHudConfigScreen extends TabbedConfigScreen<ArmorHudConfig> {
 
     public static class WarningTab extends ButtonTab<ArmorHudConfig> {
         protected WarningTab() {
-            super("armorhud.config.warning", ArmorHudMod.getManager());
+            super(ArmorHudMod.getManager());
         }
 
         @Override
         protected WidgetCreator[] getWidgets(ArmorHudConfig config) {
-            return new WidgetCreator[] {
+            return new WidgetCreator[]{
                     CyclingOption.ofBoolean("armorhud.option.playBreakSound", config.isPlayBreakSound(), config::setPlayBreakSound),
                     CyclingOption.ofBoolean("armorhud.option.showWarning", config.isWarningShown(), config::setWarningShown),
                     new TypedInputOption<>("armorhud.option.iconBobIntensity", String.valueOf(config.getWarningBobIntensity()), config::setWarningBobIntensity, ArmorHudConfigScreen::getInt),

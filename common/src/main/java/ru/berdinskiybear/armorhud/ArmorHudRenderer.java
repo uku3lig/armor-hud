@@ -4,8 +4,8 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -28,7 +28,7 @@ public class ArmorHudRenderer {
 
     public static final Identifier WARNING_TEXTURE = Identifier.fromNamespaceAndPath(MOD_ID, "warn.png");
 
-    public static void drawArmorHud(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+    public static void drawArmorHud(GuiGraphicsExtractor graphics) {
         if (Minecraft.getInstance().gui.hud.isHidden()) return;
 
         ArmorHudConfig config = ArmorHudMod.getManager().getConfig();
@@ -62,29 +62,29 @@ public class ArmorHudRenderer {
 
         switch (config.getStyle()) {
             case HOTBAR -> {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, 182, 22, 0, 0, 0, 0, textureWidth - 3, SIZE, color);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, 182, 22, 182 - 3, 0, textureWidth - 3, 0, 3, SIZE, color);
+                graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, 182, 22, 0, 0, 0, 0, textureWidth - 3, SIZE, color);
+                graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, 182, 22, 182 - 3, 0, textureWidth - 3, 0, 3, SIZE, color);
             }
             case ROUNDED_CORNERS -> {
                 if (armorItems.size() > 1) {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, 3, SIZE, color);
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, 182, 22, 3, 0, 3, 0, textureWidth - 6, SIZE, color);
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, SIZE - 3, 1, textureWidth - 3, 0, 3, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, 3, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, 182, 22, 3, 0, 3, 0, textureWidth - 6, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, SIZE - 3, 1, textureWidth - 3, 0, 3, SIZE, color);
                 } else {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE, SIZE, color);
                 }
             }
             case ROUNDED -> {
                 if (armorItems.size() > 1) {
                     int borderWidth = (SIZE - STEP) / 2;
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE - borderWidth, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE - borderWidth, SIZE, color);
                     // nothing happens if slots <= 2
                     for (int i = 1; i < armorItems.size() - 1; i++) {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, borderWidth, 1, borderWidth + i * STEP, 0, STEP, SIZE, color);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, borderWidth, 1, borderWidth + i * STEP, 0, STEP, SIZE, color);
                     }
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 1, 1, textureWidth - STEP - borderWidth, 0, SIZE - borderWidth, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 1, 1, textureWidth - STEP - borderWidth, 0, SIZE - borderWidth, SIZE, color);
                 } else {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE, SIZE, color);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, 29, 24, 0, 1, 0, 0, SIZE, SIZE, color);
                 }
             }
             // case NONE -> // nothing to draw ^_^
@@ -105,11 +105,11 @@ public class ArmorHudRenderer {
             if (config.isIconsShown() && config.getWidgetShown().shouldDrawEmptySlots() && stack.isEmpty()) {
                 int slotIndex = config.isReversed() ? 3 - i : i;
                 Identifier identifier = InventoryMenuAccessor.getTEXTURE_EMPTY_SLOTS().get(SLOT_IDS[slotIndex]);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, identifier, x + 3, y + 3, 16, 16);
+                graphics.blitSprite(GuiPipeline.TEXTURED, identifier, x + 3, y + 3, 16, 16);
             }
 
             // here I draw the armour items
-            hud.armorhud$extractSlot(graphics, x + 3, y + 3, tickCounter, player, stack, i + 1);
+            hud.armorhud$extractSlot(graphics, x + 3, y + 3, player, stack, i + 1);
 
             // when anchoring to the hotbar, we want the warning to be on the other side to avoid clipping with the hotbar
             ArmorHudConfig.Side extrasSide = config.getAnchor() == ArmorHudConfig.Anchor.HOTBAR ? config.getSide() : config.getSide().getOpposite();
@@ -143,19 +143,19 @@ public class ArmorHudRenderer {
             if (config.isWarningShown() && ArmorHudMod.shouldShowWarning(stack)) {
                 if (config.getWarningBobIntensity() != 0) {
                     int intensity = config.getWarningBobIntensity();
-                    y += (int) (hud.getRandom().nextInt(intensity) - Math.ceil(intensity / 2F));
+                    y += (int) (hud.getHealthExtractionRandom().nextInt(intensity) - Math.ceil(intensity / 2F));
                 }
 
                 if (config.getOrientation() == ArmorHudConfig.Orientation.HORIZONTAL) {
                     if (!config.getAnchor().isTop()) y -= WARNING_SIZE + 2;
 
                     int warnX = (SIZE - WARNING_SIZE) / 2;
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, WARNING_TEXTURE, x + warnX, y + 1, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
+                    graphics.blit(GuiPipeline.TEXTURED, WARNING_TEXTURE, x + warnX, y + 1, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
                 } else {
                     if (extrasSide == ArmorHudConfig.Side.LEFT) x -= WARNING_SIZE + 2;
 
                     int warnY = (SIZE - WARNING_SIZE) / 2;
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, WARNING_TEXTURE, x + 1, y + warnY, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
+                    graphics.blit(GuiPipeline.TEXTURED, WARNING_TEXTURE, x + 1, y + warnY, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
                 }
             }
         }
@@ -192,12 +192,12 @@ public class ArmorHudRenderer {
             if (config.isWarningShown() && shouldShowWarning(offhand)) {
                 if (config.getWarningBobIntensity() != 0) {
                     int intensity = config.getWarningBobIntensity();
-                    y += (int) (hud.getRandom().nextInt(intensity) - Math.ceil(intensity / 2F));
+                    y += (int) (hud.getHealthExtractionRandom().nextInt(intensity) - Math.ceil(intensity / 2F));
                 }
 
                 y -= WARNING_SIZE + 2;
                 int warnX = (SIZE - WARNING_SIZE) / 2;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, WARNING_TEXTURE, x + warnX, y + 1, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
+                graphics.blit(GuiPipeline.TEXTURED, WARNING_TEXTURE, x + warnX, y + 1, 0, 0, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE, WARNING_SIZE);
             }
         }
 

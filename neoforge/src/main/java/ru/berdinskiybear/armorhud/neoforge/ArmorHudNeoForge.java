@@ -5,7 +5,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.uku3lig.ukulib.neoforge.UkulibNFProvider;
 import ru.berdinskiybear.armorhud.ArmorHudMod;
 import ru.berdinskiybear.armorhud.ArmorHudRenderer;
@@ -19,9 +19,9 @@ public class ArmorHudNeoForge {
         modBus.addListener(this::registerArmorHudRenderer);
     }
 
-    private void registerArmorHudRenderer(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(Identifier.fromNamespaceAndPath(ArmorHudMod.MOD_ID, "gui_armor_hud"), (g, dt) -> {
-            ArmorHudRenderer.drawArmorHud(g, dt);
+    private void registerArmorHudRenderer(RegisterHudLayersEvent event) {
+        event.registerAboveAll(Identifier.fromNamespaceAndPath(ArmorHudMod.MOD_ID, "gui_armor_hud"), (g) -> {
+            ArmorHudRenderer.drawArmorHud(g);
             ArmorHudRenderer.renderMainAndOffhand(g);
         });
     }
